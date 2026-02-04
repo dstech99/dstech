@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중국 취업허가 등급 확인표</title>
+    <style>
+        body {
+            font-family: 'Arial', 'Malgun Gothic', sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f7fa;
+            color: #333;
+        }
+        .page-container {
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            background-color: #e6f7ff;
+            padding: 20px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            color: blue;
+            font-family: 'Times New Roman', 'Serif', '명조';
+            font-weight: bold;
+            font-size: 25px;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4a90e2;
+        }
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .section-title {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: #2c3e50;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        .option-group {
+            margin-bottom: 12px;
+            padding-left: 20px;
+        }
+        .custom-input {
+            margin-top: 8px;
+            padding-left: 25px;
+        }
+        .custom-input input {
+            width: 80px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-left: 10px;
+        }
+        .bonus-section .option-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .bonus-section label {
+            margin-left: 5px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            display: block;
+            margin: 30px auto 25px;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #result {
+            text-align: center;
+            font-size: 20pt;
+            font-weight: bold;
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.15);
+            min-height: 30px;
+        }
+        .grade-A {
+            color: #e74c3c;
+        }
+        .grade-B {
+            color: #e67e22;
+        }
+        .grade-C {
+            color: #95a5a6;
+        }
+        .points-display {
+            background-color: #f8f9fa;
+            border-left: 3px solid #3498db;
+            padding: 8px 15px;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+        .note {
+            font-size: 13px;
+            color: #7f8c8d;
+            margin-top: 5px;
+            font-style: italic;
+        }
+        .highlight {
+            background-color: #fffacd;
+            padding: 2px 5px;
+            border-radius: 3px;
+        }
+        .grading-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background-color: white;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .grading-table th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+        .grading-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        .grading-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        .grading-table tr:last-child td {
+            border-bottom: none;
+        }
+        .grading-table .grade-title {
+            font-weight: bold;
+            font-size: 18px;
+            color: #e74c3c;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-container">
+        <h1>중국 취업허가 등급 확인표</h1>
+        
+        <div class="section">
+            <div class="section-title">연간 수입액</div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income1" value="20">
+                <label for="income1">45만원 이상 (20점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income2" value="17">
+                <label for="income2">35-45만원미만 (17점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income3" value="14">
+                <label for="income3">25-35만원미만 (14점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income4" value="11">
+                <label for="income4">15-25만원미만 (11점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income5" value="8">
+                <label for="income5">7만~15만미만 (8점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income6" value="5">
+                <label for="income6">5-7만미만 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="income" id="income0" value="0" checked>
+                <label for="income0">선택 안 함 (0점)</label>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">학력/경력 기간</div>
+            <div class="option-group">
+                <input type="radio" name="education" id="edu1" value="10">
+                <label for="edu1">학사/고급기능공 (10점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="education" id="edu2" value="15">
+                <label for="edu2">석사/기사 (15점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="education" id="edu3" value="20">
+                <label for="edu3">박사/국제고급기술사 (20점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="education" id="edu0" value="0" checked>
+                <label for="edu0">선택 안 함 (0점)</label>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">동일 업무 경력</div>
+            <div class="option-group">
+                <input type="radio" name="experience" id="exp0" value="0" checked>
+                <label for="exp0">2년미만 (0점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="experience" id="exp2" value="5">
+                <label for="exp2">2년 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="experience" id="exp_custom" value="custom">
+                <label for="exp_custom">2년이상 (직접 입력)</label>
+                <div class="custom-input">
+                    <input type="number" id="exp_years" min="2" value="3" disabled> 년
+                    <div class="note">※ 2년 초과분은 1년당 1점 추가 (최대 15점)</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">취업 계약기간</div>
+            <div class="option-group">
+                <input type="radio" name="contract" id="contract1" value="15">
+                <label for="contract1">9개월이상 (15점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="contract" id="contract2" value="10">
+                <label for="contract2">6-9개월미만 (10점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="contract" id="contract3" value="5">
+                <label for="contract3">3-6개월미만 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="contract" id="contract0" value="0" checked>
+                <label for="contract0">3개월미만 (0점)</label>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">취업자의 연령</div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age1" value="10">
+                <label for="age1">18-25세 (10점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age2" value="15">
+                <label for="age2">26-45세 (15점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age3" value="10">
+                <label for="age3">46-55세 (10점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age4" value="5">
+                <label for="age4">56-60세 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age5" value="0">
+                <label for="age5">61세이상 (0점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="age" id="age0" value="0" checked>
+                <label for="age0">선택 안 함 (0점)</label>
+            </div>
+        </div>
+        
+        <div class="section">
+            <div class="section-title">중국어 능력</div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese1" value="5">
+                <label for="chinese1">중국대학학사 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese2" value="5">
+                <label for="chinese2">HSK 5급이상 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese3" value="4">
+                <label for="chinese3">HSK 4급 (4점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese4" value="3">
+                <label for="chinese4">HSK 3급 (3점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese5" value="2">
+                <label for="chinese5">HSK 2급 (2점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese6" value="1">
+                <label for="chinese6">HSK 1급 (1점)</label>
+            </div>
+            <div class="option-group">
+                <input type="radio" name="chinese" id="chinese0" value="0" checked>
+                <label for="chinese0">선택 안 함 (0점)</label>
+            </div>
+        </div>
+        
+        <div class="section bonus-section">
+            <div class="section-title">기타 부가 점수 (중복 선택 가능)</div>
+            <div class="option-group">
+                <input type="checkbox" name="bonus" id="bonus1" value="5">
+                <label for="bonus1">중국내 유명 대학 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="checkbox" name="bonus" id="bonus2" value="5">
+                <label for="bonus2">세계500대 기업근무경력 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="checkbox" name="bonus" id="bonus3" value="5">
+                <label for="bonus3">특허보유자 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="checkbox" name="bonus" id="bonus4" value="5">
+                <label for="bonus4">2년이상 중국내 동일업무 근무 경력 (5점)</label>
+            </div>
+            <div class="option-group">
+                <input type="checkbox" name="bonus" id="bonus5" value="10">
+                <label for="bonus5">국가급 빈곤지역및 특별지정지역,노후공업지역,서부지역 (10점)</label>
+            </div>
+        </div>
+        
+        <button onclick="calculatePoints()">등급 계산하기</button>
+        
+        <div class="points-display">
+            <span id="totalPoints">총 점수: 0점</span>
+        </div>
+        
+        <div id="result">계산 결과가 여기에 표시됩니다</div>
+        
+        <div class="section" style="margin-top: 30px; text-align: center; padding: 15px;">
+            <div class="section-title">등급 기준</div>
+            <p><span class="highlight">85점 이상</span>: A급 인재 (우수 인재)</p>
+            <p><span class="highlight">60점 ~ 84점</span>: B급 인재 (일반 인재)</p>
+            <p><span class="highlight">59점 이하</span>: C급 인재 (기타 인재)</p>
+        </div>
+        
+        <!-- 등급별 기준 정보 추가 -->
+        <div class="section">
+            <div class="section-title">등급별 기준</div>
+            <table class="grading-table">
+                <thead>
+                    <tr>
+                        <th style="width: 10%;">등급</th>
+                        <th style="width: 90%;">기준 사항</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="grade-title">A급</td>
+                        <td>
+                            1. 중앙 혹은 지방정부의 외국 인재 유치 계획 선발된 인재<br>
+                            2. 국제CPA등 국제적으로 인증된 자격증 소지자<br>
+                            3. 중국 노동시장에 필요한 수급계확에 부합한 인재<br>
+                            <strong>4. 년간 수입이 해당 지역 사회평균임금의 6배이상</strong><br>
+                            5. 고신기술,신식기술등의 창업 청년 인재<br>
+                            <strong>6. 합산 점수가 85점 이상인 인재</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="grade-title">B급</td>
+                        <td>
+                            <strong>1. 합산 점수가 60점 이상인 사람</strong><br>
+                            <strong>2. 취업지역 사회평균임금의 4배 이상인 사람</strong><br>
+                            3. 4년제 졸업 학력 및 2년이상의 동일직종 경력 소유자 중<br>
+                              1) 교육, 과학연구, 산업, 출판, 예술, 예술, 재정, 재무, 특수 분야에서<br>
+                                 연구, 교육, 관리 등의 업무를 담당하는 관리직 혹은 전문기술자<br>
+                               2) 다국적 기업이 펴간하는 중간관리자 이상의 직원
+                                   또는 외국기업주중대표처의 대표<br>
+                               3) 기업,공공사업체,사회조직등이 고용하는 외국인 관리직 혹은 전문기술자<br>
+                            4. 외국인 언어 교육자<br>
+                            5. 국가의 관련기관이 규정하는 전문가 및 국가계획사업 실시 전문가
+                            </td>
+                    </tr>
+                    <tr>
+                        <td class="grade-title">C급</td>
+                        <td>
+                            1. 단기(90일 이내) 임시업무 직무에 종사하는 사람<br>
+                            2. 현행 외국인 취업관리 규정에서 인정할 수 있는 사람<br>
+                            3. 국가의 각종 채용 인력 수급 계획에 맞추어 특별하게 할당된 사람
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+	<div style="text-align: center;">
+  	 <a href="https://www.shenzhen.co.kr" target="_blank">
+	    <img src="image/logo_dstech01.jpg" alt="DSTECH Logo" style="width: 350px; height: auto; display: inline-block;">
+            </a>
+	  <div style="margin-top: 5px; font-family: Arial, sans-serif;">
+	    DSTECH LIMITED &nbsp;&nbsp; E-Mail : dstech99@gmail.com	
+	  </div>
+	</div>
+
+    </div>
+
+    <script>
+        // 동일 업무 경력 입력 필드 활성화/비활성화
+        document.getElementById('exp_custom').addEventListener('change', function() {
+            document.getElementById('exp_years').disabled = !this.checked;
+        });
+        
+        document.getElementById('exp_years').addEventListener('input', function() {
+            // 실시간 점수 계산
+            if (document.getElementById('exp_custom').checked) {
+                calculatePoints();
+            }
+        });
+        
+        // 체크박스 변경 시 실시간 계산
+        const bonusCheckboxes = document.querySelectorAll('input[name="bonus"]');
+        bonusCheckboxes.forEach(checkbox => {
+            checkbox.addEventListener('change', calculatePoints);
+        });
+        
+        // 라디오 버튼 변경 시 실시간 계산
+        const radioGroups = ['income', 'education', 'experience', 'contract', 'age', 'chinese'];
+        radioGroups.forEach(groupName => {
+            document.querySelectorAll(`input[name="${groupName}"]`).forEach(radio => {
+                radio.addEventListener('change', calculatePoints);
+            });
+        });
+        
+        function calculatePoints() {
+            let total = 0;
+            
+            // 연간 수입액 점수 계산
+            const incomePoints = getCheckedValue('income');
+            total += parseInt(incomePoints) || 0;
+            
+            // 학력/경력 점수 계산
+            const eduPoints = getCheckedValue('education');
+            total += parseInt(eduPoints) || 0;
+            
+            // 동일 업무 경력 점수 계산
+            const expSelected = document.querySelector('input[name="experience"]:checked');
+            if (expSelected.value === 'custom' && !document.getElementById('exp_years').disabled) {
+                const years = parseInt(document.getElementById('exp_years').value) || 0;
+                if (years >= 2) {
+                    let expPoints = 5 + (years - 2);
+                    if (expPoints > 15) expPoints = 15;
+                    total += expPoints;
+                }
+            } else {
+                total += parseInt(expSelected.value) || 0;
+            }
+            
+            // 취업 계약기간 점수 계산
+            const contractPoints = getCheckedValue('contract');
+            total += parseInt(contractPoints) || 0;
+            
+            // 연령 점수 계산
+            const agePoints = getCheckedValue('age');
+            total += parseInt(agePoints) || 0;
+            
+            // 중국어 능력 점수 계산
+            const chinesePoints = getCheckedValue('chinese');
+            total += parseInt(chinesePoints) || 0;
+            
+            // 기타 부가 점수 계산
+            const bonusCheckboxes = document.querySelectorAll('input[name="bonus"]:checked');
+            bonusCheckboxes.forEach(checkbox => {
+                total += parseInt(checkbox.value) || 0;
+            });
+            
+            // 총 점수 표시
+            document.getElementById('totalPoints').textContent = `총 점수: ${total}점`;
+            
+            // 등급 결정
+            let grade, gradeClass;
+            if (total >= 85) {
+                grade = "A";
+                gradeClass = "grade-A";
+            } else if (total >= 60) {
+                grade = "B";
+                gradeClass = "grade-B";
+            } else {
+                grade = "C";
+                gradeClass = "grade-C";
+            }
+            
+            // 결과 표시
+            const resultDiv = document.getElementById('result');
+            resultDiv.className = gradeClass;
+            resultDiv.innerHTML = `귀하는 <span style="color:red">${grade}</span>급 인재 입니다`;
+        }
+        
+        function getCheckedValue(name) {
+            const checkedRadio = document.querySelector(`input[name="${name}"]:checked`);
+            return checkedRadio ? checkedRadio.value : '0';
+        }
+        
+        // 초기화 시 기본 점수 표시
+        window.onload = function() {
+            document.getElementById('totalPoints').textContent = '총 점수: 0점';
+        };
+    </script>
+</body>
+</html>
